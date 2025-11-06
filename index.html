@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        display: flex;
+        flex-direction: column; 
+        justify-content: center;
+        align-items: center; 
+        height: 50vh; 
+        margin: 0;
+    }
+    .input {
+        height: auto;
+        width: 200px;
+        margin: 10px;
+        padding: 8px;
+        font-size: 16px;
+    }
+</style>
+<body>
+    <p>Для активації натиснiть Enter</p>
+    <input class="input" type="text" id="xInput" placeholder="Введіть x i n">
+    <input class="input" type="text" id="nInput" placeholder="Введіть n (це iнше n)">
+
+    <script>
+       
+        function power(x, n) {
+            if (n < 1) {
+                return "n повинно бути більше або дорівнювати 1";
+            }
+            let result = 1;
+            for (let i = 0; i < n; i++) {
+                result *= x;
+            }
+            return result;
+        }
+
+        
+        function factorial(n) {
+            if (n < 0) {
+                return "n повинно бути більше або дорівнювати 0";
+            }
+            let result = 1;
+            for (let i = 1; i <= n; i++) {
+                result *= i;
+            }
+            return result;
+        }
+
+        
+        function sqrt(num) {
+            if (num < 0) return NaN;
+            let guess = num / 2;
+            let prevGuess;
+            do {
+                prevGuess = guess;
+                guess = (prevGuess + num / prevGuess) / 2;
+            } while (abs(prevGuess - guess) > 0.000001); 
+            return guess;
+        }
+
+        
+        function abs(value) {
+            return value < 0 ? -value : value;
+        }
+
+        
+        function solveQuadratic(a, b, c) {
+            const discriminant = b * b - 4 * a * c;
+            if (discriminant < 0) {
+                return "Коренів немає";
+            } else if (discriminant === 0) {
+                const root = -b / (2 * a);
+                return `Один корінь: ${root}`;
+            } else {
+                const root1 = (-b + sqrt(discriminant)) / (2 * a);
+                const root2 = (-b - sqrt(discriminant)) / (2 * a);
+                return `Два корені: ${root1}, ${root2}`;
+            }
+        }
+
+        
+        document.getElementById("xInput").addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+                const xInput = document.getElementById("xInput").value.trim().split(" ");
+                const x = parseFloat(xInput[0]);
+                const n1 = parseInt(xInput[1]);
+
+                const powerResult = power(x, n1);
+                const quadraticResult = solveQuadratic(x, n1, 0); 
+
+                alert(`x^n: ${powerResult}\nКвадратне рівняння: ${quadraticResult}`);
+            }
+        });
+
+        
+        document.getElementById("nInput").addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+                const n2 = parseInt(document.getElementById("nInput").value);
+
+                const factorialResult = factorial(n2);
+
+                alert(`Факторіал n: ${factorialResult}`);
+            }
+        });
+    </script>
+</body>
+</html>
